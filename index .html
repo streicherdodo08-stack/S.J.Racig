@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171916" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="description" content="Dodó József vlogjai, motoros videói és biciklis kalandjai.">
+  <title>Dodó József | Vlog, motor, bicikli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #171916;
+      --page-background: #171916;
+      --panel: #20231e;
+      --paper: #f0f0e9;
+      --muted: #a4a79c;
+      --acid: rgba(15, 180, 56, 0.548);
+      --ticker: #2fa00d7a;
+      --line: rgba(240, 240, 233, .14);
+      --grid-line: rgba(240, 240, 233, .025);
+      --display: "Barlow Condensed", Impact, sans-serif;
+      --body: "DM Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--paper);
+      background-color: var(--page-background);
+      background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 34px 34px;
+      font-family: var(--body);
+    }
+    a { color: inherit; }
+    .shell { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(23, 25, 22, 0.55);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(240, 240, 233, 0.12);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+    }
+    .brand { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-weight: 700; }
+    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; background: var(--acid); color: var(--ink); font-size: 17px; font-weight: 800; transform: rotate(-5deg); }
+    .brand-name { font-size: 14px; letter-spacing: .02em; }
+    .topnav { display: flex; align-items: center; gap: 30px; font-size: 13px; }
+    .topnav a { text-decoration: none; color: var(--muted); transition: color .2s ease; }
+    .topnav a:hover { color: var(--paper); }
+    .topnav .nav-game { color: var(--acid); font-weight: 700; white-space: nowrap; }
+    .nav-game-short { display: none; }
+    .button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 17px;
+      color: var(--ink);
+      background: var(--acid);
+      border: 1px solid var(--acid);
+      border-radius: 3px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .button:hover { background: #7be09a; transform: translateY(-2px); }
+    .button svg { width: 16px; height: 16px; fill: currentColor; }
+    .button-label { display: inline-block; transition: transform .2s ease; }
+    .button:hover .button-label, .button:focus-visible .button-label, .ticker-button:hover span, .ticker-button:focus-visible span { transform: scale(1.16); }
+    .hero {
+      min-height: 590px;
+      display: grid;
+      grid-template-columns: 1fr .93fr;
+      align-items: center;
+      gap: clamp(36px, 7vw, 94px);
+      padding-block: 74px 82px;
+      animation: arrive .7s ease-out both;
+    }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--acid); font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 650px; margin: 18px 0 18px; font: 800 clamp(66px, 9.5vw, 124px)/.82 var(--display); letter-spacing: -.025em; text-transform: uppercase; }
+    h1 span { color: var(--acid); }
+    .intro { max-width: 430px; margin-bottom: 29px; color: #c4c6bc; font-size: 15px; line-height: 1.75; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .text-link { display: inline-flex; align-items: center; gap: 9px; color: var(--paper); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .text-link span { color: var(--acid); font-size: 18px; transition: transform .2s ease; }
+    .text-link:hover span { transform: translateX(4px); }
+    .hero-media { position: relative; min-width: 0; }
+    .media-label { position: absolute; z-index: 1; top: -13px; left: 18px; padding: 7px 10px; color: var(--ink); background: var(--acid); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .hero-video-link { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #292d26; border: 1px solid rgba(240, 240, 233, .22); }
+    .hero-video-link img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+    .hero-video-link:hover img { transform: scale(1.025); }
+    .hero-video-play { position: absolute; top: 50%; left: 50%; display: grid; width: 56px; aspect-ratio: 1; place-items: center; color: var(--ink); background: var(--acid); border-radius: 50%; font-size: 19px; transform: translate(-50%, -50%); }
+    .hero-video-link:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
+    .media-caption { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; color: var(--muted); font-size: 11px; }
+    .media-caption strong { color: var(--paper); font-weight: 600; }
+    .ticker { overflow-x: auto; overflow-y: hidden; color: var(--ink); background: var(--ticker); }
+    .ticker-track { min-height: 52px; display: flex; align-items: center; justify-content: center; gap: clamp(18px, 4vw, 52px); white-space: nowrap; font: 700 16px var(--display); letter-spacing: .08em; text-transform: uppercase; }
+    .ticker-button { flex: 0 0 auto; min-height: 52px; padding: 0 12px; color: inherit; background: transparent; border: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; transition: background .18s ease; }
+    .ticker-button span { display: inline-block; }
+    .ticker-button:hover { background: rgba(0, 0, 0, .14); }
+    .ticker-button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+    .ticker-track span:nth-child(even) { font-size: 11px; }
+    .section { padding-block: 88px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; }
+    .section-kicker { margin-bottom: 10px; color: var(--acid); font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { margin-bottom: 0; font: 700 clamp(38px, 5vw, 58px)/.95 var(--display); text-transform: uppercase; }
+    .section-note { max-width: 260px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; text-align: right; }
+    .video-empty { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .video-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+    .video-row { position: relative; z-index: 0; display: grid; grid-template-rows: auto 1fr; min-width: 0; padding: 12px; background: var(--panel); border: 1px solid var(--line); touch-action: pan-y; transition: translate .18s ease, scale .2s ease, box-shadow .2s ease; }
+    .video-row.is-pointer-tracking { transition: scale .2s ease, box-shadow .2s ease; }
+    .video-row:nth-child(1) { --wave-delay: 0ms; --exit-delay: 270ms; }
+    .video-row:nth-child(2) { --wave-delay: 90ms; --exit-delay: 180ms; }
+    .video-row:nth-child(3) { --wave-delay: 180ms; --exit-delay: 90ms; }
+    .video-row:nth-child(4) { --wave-delay: 270ms; --exit-delay: 0ms; }
+    .video-list.is-animating .video-row {
+      opacity: 0;
+      transform: translateY(18px) scale(.97);
+      transition: opacity .35s ease, transform .45s cubic-bezier(.2, .75, .25, 1), scale .2s ease, box-shadow .2s ease;
+    }
+    .video-list.is-animating.is-open .video-row { opacity: 1; transform: translateY(0) scale(1); transition-delay: var(--wave-delay); }
+    .video-list.is-animating.is-closing .video-row { opacity: 0; transform: translateY(18px) scale(.97); transition-delay: var(--exit-delay); }
+    .video-row:hover, .video-row:focus-within { z-index: 2; scale: 1.04; box-shadow: 0 12px 28px rgba(0, 0, 0, .32); }
+    .video-thumb { position: relative; display: block; overflow: hidden; background: var(--panel); touch-action: pan-y; }
+    .video-thumb img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .22s ease-out; }
+    .video-thumb.is-tracking img { transition: none; }
+    .play-icon { position: absolute; right: 10px; bottom: 10px; padding: 7px 10px; color: #fff; background: rgba(0, 0, 0, .82); font-size: 12px; }
+    .video-copy { display: grid; justify-items: start; align-content: start; gap: 9px; padding: 14px 4px 4px; }
+    .video-title { margin: 0; font: 700 28px/.95 var(--display); text-transform: uppercase; }
+    .video-meta { margin: 0; color: var(--muted); font-size: 12px; }
+    .video-open { color: var(--paper); font-size: 12px; text-decoration-color: var(--acid); text-underline-offset: 4px; }
+    .video-open:hover { color: var(--acid); }
+    .video-thumb:focus-visible, .video-open:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
+
+    .photo-gallery { padding-block: 20px 82px; }
+    .photo-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+    .photo-card {
+      display: block; position: relative; overflow: hidden;
+      background: var(--panel); border: 1px solid var(--line);
+      text-decoration: none; cursor: zoom-in;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .photo-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0, 0, 0, .32); }
+    .photo-card img {
+      display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+      transition: transform .3s ease;
+    }
+    .photo-card:hover img { transform: scale(1.03); }
+    .photo-caption {
+      display: flex; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; color: var(--muted); font-size: 11px;
+    }
+    .photo-caption strong { color: var(--paper); }
+    .photo-card:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
+
+    .game-section { position: relative; overflow: hidden; padding-block: 74px 88px; border-top: 1px solid var(--line); }
+    .game-pixel-reveal { position: absolute; z-index: 20; inset: 0; display: grid; grid-template-rows: repeat(18, 1fr); pointer-events: none; }
+    .game-pixel-reveal span { width: 100%; background: var(--page-background); transform-origin: left center; animation: game-pixel-close .65s steps(1, end) forwards; }
+    @keyframes game-pixel-close { 0%, 45% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+    .game-panel { padding: clamp(16px, 3vw, 30px); background: var(--panel); border: 1px solid var(--line); }
+    .game-hud { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 14px; color: var(--muted); font-size: 12px; }
+    .game-hud strong { color: var(--paper); font-size: 16px; }
+    .game-canvas { display: block; width: 100%; aspect-ratio: 960 / 420; background: #bac6c4; border: 1px solid var(--line); touch-action: none; }
+    .game-stage { position: relative; }
+    .game-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .game-corner-controls { position: absolute; right: 14px; bottom: 14px; left: 14px; display: flex; justify-content: space-between; pointer-events: none; }
+    .game-corner-controls .game-button { min-width: 112px; min-height: 58px; border: 2px solid rgba(240, 240, 233, .75); background: rgba(23, 25, 22, .82); color: var(--paper); font-size: 14px; letter-spacing: .04em; pointer-events: auto; backdrop-filter: blur(5px); }
+    .game-corner-controls .game-button.is-pressed { color: var(--ink); background: var(--acid); }
+    .game-corner-brake { margin-right: auto; }
+    .game-corner-wheelie { margin-left: auto; }
+    .game-controls-hint { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .game-button-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .game-button { min-width: 62px; min-height: 44px; padding: 0 14px; color: var(--paper); background: transparent; border: 1px solid var(--line); border-radius: 3px; font: 700 13px var(--body); cursor: pointer; touch-action: none; }
+    .game-button:hover, .game-button.is-pressed { color: var(--ink); background: var(--acid); border-color: var(--acid); }
+    .game-button:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
+    .game-status { min-height: 22px; margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+    .game-result-row { display: grid; grid-template-columns: minmax(220px, .8fr) minmax(280px, 1.2fr); gap: 18px; align-items: start; margin-top: 12px; }
+    .game-name-form { display: grid; gap: 8px; }
+    .game-name-form label { color: var(--muted); font-size: 12px; }
+    .game-name-form input { width: 100%; min-height: 44px; padding: 10px 12px; color: var(--paper); background: #171916; border: 1px solid var(--line); border-radius: 3px; font: 600 14px var(--body); }
+    .game-name-form input:focus { outline: 2px solid var(--acid); outline-offset: 2px; }
+    .leaderboard { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); }
+    .leaderboard-head, .leaderboard li { display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 10px; }
+    .leaderboard-head { min-height: 36px; padding: 8px 12px; color: var(--ink); background: var(--acid); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .leaderboard li { min-height: 42px; padding: 8px 12px; border-top: 1px solid var(--line); font-size: 13px; }
+    .leaderboard li:first-child { border-top: 0; }
+    .leaderboard-rank { color: var(--acid); font: 800 18px var(--display); }
+    .leaderboard-score { color: var(--paper); font-weight: 800; }
+
+    @media (max-width: 1024px) {
+      .photo-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .topbar { position: static; }
+      .topnav { gap: 10px; }
+      .topnav .nav-game { display: inline-flex; }
+      .nav-game-full { display: none; }
+      .nav-game-short { display: inline; }
+      .photo-gallery { padding-block: 8px 58px; }
+      .photo-list { grid-template-columns: 1fr; gap: 12px; }
+      .game-result-row { grid-template-columns: 1fr; }
+      .game-corner-controls { right: 8px; bottom: 8px; left: 8px; }
+      .game-corner-controls .game-button { min-width: 82px; min-height: 52px; font-size: 12px; }
+    }
+    .about {
+      display: grid;
+      grid-template-columns: .8fr 1fr;
+      gap: clamp(38px, 8vw, 110px);
+      align-items: start;
+      padding-block: 67px 82px;
+      border-top: 1px solid var(--line);
+    }
+    .about-copy { max-width: 560px; color: #c4c6bc; font-size: 14px; line-height: 1.8; }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .about-copy strong { color: var(--paper); }
+    .subscribe {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+      padding: 30px clamp(22px, 5vw, 54px);
+      color: var(--ink);
+      background: var(--acid);
+    }
+    .subscribe .section-kicker { color: #000; }
+    .subscribe .section-kicker::selection { color: #000; }
+    .subscribe h2 { max-width: 570px; }
+    .subscribe .button { flex: 0 0 auto; color: #f0f0e9; background: var(--ink); border-color: var(--ink); }
+    .subscribe .button:hover { background: #30342d; }
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-block: 27px; color: var(--muted); font-size: 11px; }
+    footer a { color: var(--paper); text-decoration: none; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .theme-wave {
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background-color: var(--wave-background);
+      background-image: linear-gradient(var(--wave-grid) 1px, transparent 1px), linear-gradient(90deg, var(--wave-grid) 1px, transparent 1px);
+      background-size: 34px 34px;
+      clip-path: circle(0 at 50% 50%);
+      pointer-events: none;
+      animation: theme-wave .9s cubic-bezier(.76, 0, .24, 1) forwards;
+    }
+    @keyframes theme-wave { to { clip-path: circle(150vmax at 50% 50%); } }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 32px, 560px); }
+      .topbar { min-height: 66px; }
+      .topnav { gap: 14px; }
+      .topnav .nav-link { display: none; }
+      .topnav .nav-link.nav-game { display: inline-flex; }
+      .topnav .button { min-height: 38px; padding-inline: 12px; font-size: 11px; }
+      .hero { min-height: 0; grid-template-columns: 1fr; gap: 40px; padding-block: 68px 58px; }
+      h1 { max-width: 500px; font-size: clamp(48px, 14vw, 102px); }
+      .intro { font-size: 14px; }
+      .hero-media { max-width: 560px; }
+      .ticker-track { justify-content: flex-start; padding-left: 18px; }
+      .section { padding-block: 66px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .section-note { max-width: 360px; text-align: left; }
+      .video-list { grid-template-columns: 1fr; gap: 12px; }
+      .video-row { padding: 10px; }
+      .video-title { font-size: 24px; }
+      .game-section { padding-block: 58px; }
+      .game-hud { font-size: 11px; }
+      .game-hud strong { font-size: 14px; }
+      .game-controls { align-items: flex-start; flex-direction: column; }
+      .about { grid-template-columns: 1fr; gap: 22px; padding-block: 58px; }
+      .subscribe { align-items: flex-start; flex-direction: column; padding-block: 28px; }
+      footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media (orientation: landscape) and (max-height: 520px) and (min-width: 700px) {
+      .shell { width: min(1180px, calc(100% - 40px)); }
+      .topbar { min-height: 54px; }
+      .hero { min-height: 0; gap: clamp(24px, 5vw, 56px); padding-block: 28px 32px; }
+      h1 { margin-block: 12px; font-size: clamp(50px, 8vh, 72px); }
+      .intro { margin-bottom: 17px; font-size: 13px; line-height: 1.55; }
+      .hero-video-link { aspect-ratio: 16 / 9; }
+      .media-caption { padding-top: 8px; }
+      .section { padding-block: 50px; }
+      .video-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .video-row { padding: 10px; }
+    }
+    @media (min-aspect-ratio: 21/9) and (min-width: 1800px) {
+      .shell { width: min(1760px, calc(100% - 96px)); }
+      .hero { min-height: min(760px, 74vh); grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(72px, 6vw, 140px); padding-block: clamp(72px, 9vh, 120px); }
+      h1 { font-size: clamp(124px, 7vw, 168px); }
+      .intro { max-width: 520px; font-size: 17px; }
+      .section { padding-block: 104px; }
+      .video-list { gap: 24px; }
+    }
+    :root[data-theme="light"] {
+        color-scheme: light;
+        --page-background: #fff;
+        --panel: #f1f3ef;
+        --paper: #171916;
+        --muted: #555c56;
+        --line: rgba(0, 0, 0, .16);
+        --grid-line: rgba(0, 0, 0, .12);
+    }
+    :root[data-theme="light"] .intro,
+    :root[data-theme="light"] .about-copy { color: #454b45; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .video-list.is-animating .video-row { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+  <script>document.documentElement.dataset.theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';</script>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#top" aria-label="Dodó József kezdőlap">
+      <span class="brand-mark">D</span><span class="brand-name">DODÓ JÓZSEF</span>
+    </a>
+    <nav class="topnav" aria-label="Fő navigáció">
+      <a class="nav-link" href="#videok" aria-controls="videok" aria-expanded="false">Videók</a>
+      <a class="nav-link" href="#fotok" aria-controls="fotok" aria-expanded="false">Fotók</a>
+      <a class="nav-link" href="#rolam">Rólam</a>
+      <a class="nav-link nav-game" href="#egy-kero" aria-controls="egy-kero" aria-expanded="false"><span class="nav-game-full">Egykeró Leaderboard</span><span class="nav-game-short">Leaderboard</span></a>
+      <a class="button" href="https://www.youtube.com/@Dodojozsef" target="_blank" rel="noopener noreferrer" aria-label="Feliratkozás a Dodó József YouTube-csatornára új lapon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+        <span class="button-label">Feliratkozom</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">Vlog · motoros videók · bicikli</div>
+        <h1 id="hero-title">Vlog.<br>Motor.<br><span>Bicikli.</span></h1>
+        <p class="intro">Vlogok, motoros videók és biciklis kalandok Dodó Józseftől.</p>
+        <div class="hero-actions">
+          <a class="button" href="#videok" aria-controls="videok" aria-expanded="false"><span class="button-label">Motoros videók</span> <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="https://www.youtube.com/@Dodojozsef" target="_blank" rel="noopener noreferrer">YouTube-csatorna <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <span class="media-label">Kiemelt motoros videó</span>
+        <a class="hero-video-link" href="https://www.youtube.com/watch?v=hJsM_Sr9UrI&t=78s" target="_blank" rel="noopener noreferrer" aria-label="Kiemelt motoros videó lejátszása a YouTube-on 1 perc 18 másodperctől">
+          <img src="https://i.ytimg.com/vi/hJsM_Sr9UrI/hqdefault.jpg" alt="A kiemelt motoros videó bélyegképe">
+          <span class="hero-video-play" aria-hidden="true">▶</span>
+        </a>
+        <div class="media-caption"><strong>Motoros videó</strong><span>1:18-tól</span></div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Vlog, motoros videók, bicikli, fotók">
+      <div class="ticker-track" role="group" aria-label="Videók és fotók kategóriái">
+        <button class="ticker-button" type="button" data-filter="all" aria-controls="videok" aria-pressed="true"><span>VLOG</span></button>
+        <span aria-hidden="true">✳</span>
+        <button class="ticker-button" type="button" data-filter="motoros" aria-controls="videok" aria-pressed="false"><span>MOTOROS VIDEÓK</span></button>
+        <span aria-hidden="true">✳</span>
+        <button class="ticker-button" type="button" data-filter="bicikli" aria-controls="videok" aria-pressed="false"><span>BICIKLI</span></button>
+        <span aria-hidden="true">✳</span>
+        <button class="ticker-button" type="button" data-action="photos" aria-controls="fotok" aria-expanded="false"><span>FOTÓK</span></button>
+      </div>
+    </div>
+
+    <section class="shell game-section" id="egy-kero" aria-labelledby="game-title" hidden>
+      <div class="section-head">
+        <div><p class="section-kicker">Próbáld ki az egykerekezést</p><h2 id="game-title">Egy keró teszt</h2></div>
+        <p class="section-note">Tartsd egyensúlyban a 250-es crossmotort, és döntsd meg a rekordodat!</p>
+      </div>
+      <div class="game-panel">
+        <div class="game-hud" aria-live="polite">
+          <span>Táv: <strong id="game-distance">0 m</strong></span>
+          <span>Rekord: <strong id="game-record">0 m</strong></span>
+          <span>Sebesség: <strong id="game-speed">0 km/h</strong></span>
+        </div>
+        <div class="game-stage">
+          <canvas class="game-canvas" id="wheelie-game" width="960" height="420" aria-label="Kék-fehér 250 köbcentis crossmotoros egykerekezik betonúton">A játék megjelenítéséhez modern böngésző szükséges.</canvas>
+          <div class="game-corner-controls" aria-label="Játékvezérlés">
+            <button class="game-button game-corner-brake" type="button" data-game-control="brake">← FÉK</button>
+            <button class="game-button game-corner-wheelie" type="button" data-game-control="wheelie">KERÓ →</button>
+          </div>
+        </div>
+        <div class="game-controls">
+          <p class="game-controls-hint">W vagy → = egykerékre húzás · A vagy ← = fék. Az előrehaladás automatikus.</p>
+          <div class="game-button-row">
+            <button class="button" id="game-start" type="button"><span class="button-label">Indítás</span></button>
+          </div>
+        </div>
+        <p class="game-status" id="game-status" role="status">Nyomd meg az Indítás gombot, majd indulj el!</p>
+        <div class="game-result-row">
+          <div class="game-name-form">
+            <label for="game-nickname">Beceneved</label>
+            <input id="game-nickname" name="nickname" type="text" maxlength="24" autocomplete="nickname" placeholder="Írd be a neved">
+          </div>
+          <div>
+            <div class="leaderboard-head"><span>Leader Board</span><span></span><span>Pontszám</span></div>
+            <ol class="leaderboard" id="game-leaderboard" aria-label="Helyi eredménylista"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section" id="videok" aria-labelledby="videos-title" hidden>
+      <div class="section-head">
+        <div><p class="section-kicker">A csatornáról</p><h2 id="videos-title">Videók</h2></div>
+        <p class="section-note">Válassz videót a listából.</p>
+      </div>
+      <p class="video-empty" role="status" hidden>Még nincs biciklis videó a listában.</p>
+      <ol class="video-list">
+        <li class="video-row" data-categories="motoros">
+          <a class="video-thumb" href="https://www.youtube.com/shorts/KPhEcjQjhzU" target="_blank" rel="noopener noreferrer" aria-label="Crossmotoros Shorts megnyitása a YouTube-on">
+            <img src="https://i.ytimg.com/vi/KPhEcjQjhzU/hqdefault.jpg" alt="A crossmotoros videó bélyegképe" loading="lazy">
+            <span class="play-icon" aria-hidden="true">▶</span>
+          </a>
+          <div class="video-copy">
+            <h3 class="video-title">Crossmotoros Shorts</h3>
+            <p class="video-meta">YouTube Shorts</p>
+            <a class="video-open" href="https://www.youtube.com/shorts/KPhEcjQjhzU" target="_blank" rel="noopener noreferrer">Megnézem a YouTube-on ↗</a>
+          </div>
+        </li>
+        <li class="video-row" data-categories="motoros">
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=hJsM_Sr9UrI&t=78s" target="_blank" rel="noopener noreferrer" aria-label="Motoros videó megnyitása a YouTube-on 1 perc 18 másodperctől">
+            <img src="https://i.ytimg.com/vi/hJsM_Sr9UrI/hqdefault.jpg" alt="A motoros videó bélyegképe" loading="lazy">
+            <span class="play-icon" aria-hidden="true">▶</span>
+          </a>
+          <div class="video-copy">
+            <h3 class="video-title">Motoros videó</h3>
+            <p class="video-meta">Indítás: 1:18</p>
+            <a class="video-open" href="https://www.youtube.com/watch?v=hJsM_Sr9UrI&t=78s" target="_blank" rel="noopener noreferrer">Megnézem a YouTube-on ↗</a>
+          </div>
+        </li>
+        <li class="video-row" data-categories="vlog">
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=n2VUScXCJFY&t=15s" target="_blank" rel="noopener noreferrer" aria-label="Forza Horizon 6-videó megnyitása a YouTube-on 15 másodperctől">
+            <img src="https://i.ytimg.com/vi/n2VUScXCJFY/hqdefault.jpg" alt="Forza Horizon 6 játékmenet bélyegképe" loading="lazy">
+            <span class="play-icon" aria-hidden="true">▶</span>
+          </a>
+          <div class="video-copy">
+            <h3 class="video-title">Forza Horizon 6 videó</h3>
+            <p class="video-meta">Indítás: 0:15</p>
+            <a class="video-open" href="https://www.youtube.com/watch?v=n2VUScXCJFY&t=15s" target="_blank" rel="noopener noreferrer">Megnézem a YouTube-on ↗</a>
+          </div>
+        </li>
+        <li class="video-row" data-categories="vlog">
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=nVm9TCgsaa4&t=34s" target="_blank" rel="noopener noreferrer" aria-label="Minecraft-videó megnyitása a YouTube-on 34 másodperctől">
+            <img src="https://i.ytimg.com/vi/nVm9TCgsaa4/hqdefault.jpg" alt="Minecraft-játékmenet bélyegképe" loading="lazy">
+            <span class="play-icon" aria-hidden="true">▶</span>
+          </a>
+          <div class="video-copy">
+            <h3 class="video-title">Minecraft videó</h3>
+            <p class="video-meta">Indítás: 0:34</p>
+            <a class="video-open" href="https://www.youtube.com/watch?v=nVm9TCgsaa4&t=34s" target="_blank" rel="noopener noreferrer">Megnézem a YouTube-on ↗</a>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4 oszlopos fotó galéria -->
+    <section class="shell section photo-gallery" id="fotok" aria-labelledby="photos-title" hidden>
+      <div class="section-head">
+        <div><p class="section-kicker">Garázs fotók</p><h2 id="photos-title">Fotók</h2></div>
+        <p class="section-note">Motorok, pillanatok és közös kalandok.</p>
+      </div>
+      <div class="photo-list">
+        <a class="photo-card" href="1000016461.jpg" target="_blank" rel="noopener noreferrer" aria-label="Kép megnyitása nagy méretben">
+          <img src="1000016461.jpg" alt="Két crossmotor egy utánfutón, zöld spaniferekkel rögzítve" loading="lazy">
+          <span class="photo-caption"><strong>Motoros pillanatok</strong><span>Nagyítás ↗</span></span>
+        </a>
+        <a class="photo-card" href="1000016466.jpg" target="_blank" rel="noopener noreferrer" aria-label="Kép megnyitása nagy méretben">
+          <img src="1000016466.jpg" alt="Kézvédők és imbuszkulcs készlet a motor ülésén" loading="lazy">
+          <span class="photo-caption"><strong>Műhely pillanatok</strong><span>Nagyítás ↗</span></span>
+        </a>
+        <a class="photo-card" href="1000016467.jpg" target="_blank" rel="noopener noreferrer" aria-label="Kép megnyitása nagy méretben">
+          <img src="1000016467.jpg" alt="Kék crossmotor az udvaron, háttérben autóval" loading="lazy">
+          <span class="photo-caption"><strong>Garázs előtt</strong><span>Nagyítás ↗</span></span>
+        </a>
+        <a class="photo-card" href="1000016473.jpg" target="_blank" rel="noopener noreferrer" aria-label="Kép megnyitása nagy méretben">
+          <img src="1000016473.jpg" alt="Kék crossmotor nyitott légszűrőházzal" loading="lazy">
+          <span class="photo-caption"><strong>Szerelés közben</strong><span>Nagyítás ↗</span></span>
+        </a>
+        <a class="photo-card" href="1000016475.jpg" target="_blank" rel="noopener noreferrer" aria-label="Kép megnyitása nagy méretben">
+          <img src="1000016475.jpg" alt="Kék crossmotor az udvaron, fekvő kutyával" loading="lazy">
+          <span class="photo-caption"><strong>Motor és a kutya</strong><span>Nagyítás ↗</span></span>
+        </a>
+        <a class="photo-card" href="1000016477.jpg" target="_blank" rel="noopener noreferrer" aria-label="Kép megnyitása nagy méretben">
+          <img src="1000016477.jpg" alt="Crossmotorok hátulnézetben napfényes udvaron" loading="lazy">
+          <span class="photo-caption"><strong>Utak és kalandok</strong><span>Nagyítás ↗</span></span>
+        </a>
+        <a class="photo-card" href="1000016481.jpg" target="_blank" rel="noopener noreferrer" aria-label="Kép megnyitása nagy méretben">
+          <img src="1000016481.jpg" alt="Kék crossmotor hátulról, garázsajtó előtt" loading="lazy">
+          <span class="photo-caption"><strong>Garázs hátulnézet</strong><span>Nagyítás ↗</span></span>
+        </a>
+        <a class="photo-card" href="1000016485.jpg" target="_blank" rel="noopener noreferrer" aria-label="Kép megnyitása nagy méretben">
+          <img src="1000016485.jpg" alt="Crossmotor légszűrőház felülnézetből" loading="lazy">
+          <span class="photo-caption"><strong>Műhelymunka</strong><span>Nagyítás ↗</span></span>
+        </a>
+        <a class="photo-card" href="1000016484.jpg" target="_blank" rel="noopener noreferrer" aria-label="Kép megnyitása nagy méretben">
+          <img src="1000016484.jpg" alt="Két crossmotor az udvaron parkolva" loading="lazy">
+          <span class="photo-caption"><strong>Közös parkolás</strong><span>Nagyítás ↗</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="shell about" id="rolam" aria-labelledby="about-title">
+      <div><p class="section-kicker">A kamera mögött</p><h2 id="about-title">Szia, Dodó vagyok.</h2></div>
+      <div class="about-copy">
+        <p><strong>A Dodó József csatornán a motoroké a főszerep.</strong> Crossmotoros pillanatok, műhelyfotók és videók a kamera előtt és mögött.</p>
+        <p>A motoros videókat a YouTube-csatornán találod. Nézz körül, és iratkozz fel, ha tetszik, amit látsz.</p>
+      </div>
+    </section>
+
+    <section class="shell subscribe" aria-labelledby="subscribe-title">
+      <div><p class="section-kicker">Motoros videók a csatornán</p><h2 id="subscribe-title">Jöhet a következő kör?</h2></div>
+      <a class="button" href="https://www.youtube.com/@Dodojozsef" target="_blank" rel="noopener noreferrer" aria-label="Megnyitás a YouTube-on új lapon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+        <span class="button-label">Videók a YouTube-on</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <span>© 2026 Dodó József</span>
+    <a href="https://www.youtube.com/@Dodojozsef" target="_blank" rel="noopener noreferrer">youtube.com/@Dodojozsef ↗</a>
+  </footer>
+  <script>
+    const videoSection = document.querySelector('#videok');
+    const videoList = document.querySelector('.video-list');
+    const videoItems = [...videoList.querySelectorAll('.video-row')];
+    const videoEmptyState = document.querySelector('.video-empty');
+    const categoryButtons = [...document.querySelectorAll('.ticker-button[data-filter]')];
+    const videoRevealLinks = document.querySelectorAll('a[href="#videok"]');
+    const videoSectionStorageKey = 'dodo-video-section-visible';
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const systemColorScheme = window.matchMedia('(prefers-color-scheme: light)');
+
+    const photoSection = document.querySelector('#fotok');
+    const photoTickerButton = document.querySelector('.ticker-button[data-action="photos"]');
+    const photoRevealLinks = document.querySelectorAll('a[href="#fotok"], .ticker-button[data-action="photos"]');
+    const photoSectionStorageKey = 'dodo-photo-section-visible';
+    const gameSection = document.querySelector('#egy-kero');
+    const gameRevealLink = document.querySelector('.nav-game');
+
+    const setPhotoSectionVisible = (isVisible, { scroll = true } = {}) => {
+      photoRevealLinks.forEach((el) => el.setAttribute('aria-expanded', String(isVisible)));
+      try {
+        if (isVisible) {
+          localStorage.setItem(photoSectionStorageKey, 'true');
+        } else {
+          localStorage.removeItem(photoSectionStorageKey);
+        }
+      } catch {}
+
+      photoSection.hidden = !isVisible;
+      if (scroll && isVisible) {
+        photoSection.scrollIntoView({
+          behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+          block: 'start'
+        });
+      }
+    };
+
+    try {
+      if (localStorage.getItem(photoSectionStorageKey) === 'true' || window.location.hash === '#fotok') {
+        setPhotoSectionVisible(true, { scroll: false });
+      }
+    } catch {
+      if (window.location.hash === '#fotok') setPhotoSectionVisible(true, { scroll: false });
+    }
+
+    document.querySelectorAll('a[href="#fotok"]').forEach((link) => link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const shouldShowPhotos = photoSection.hidden;
+      window.history.replaceState(null, '', shouldShowPhotos ? '#fotok' : `${window.location.pathname}${window.location.search}`);
+      setPhotoSectionVisible(shouldShowPhotos);
+    }));
+
+    const setGameSectionVisible = (isVisible, { scroll = true } = {}) => {
+      if (!isVisible) {
+        gameSection.hidden = true;
+        gameRevealLink.setAttribute('aria-expanded', 'false');
+        return;
+      }
+      gameSection.hidden = false;
+      gameRevealLink.setAttribute('aria-expanded', String(isVisible));
+      if (!prefersReducedMotion.matches) {
+        const reveal = document.createElement('div');
+        reveal.className = 'game-pixel-reveal';
+        reveal.setAttribute('aria-hidden', 'true');
+        for (let row = 0; row < 18; row += 1) {
+          const pixelRow = document.createElement('span');
+          pixelRow.style.animationDelay = `${row * 38 + (row % 3) * 22}ms`;
+          reveal.appendChild(pixelRow);
+        }
+        gameSection.appendChild(reveal);
+        window.setTimeout(() => reveal.remove(), 1450);
+      }
+      if (scroll && isVisible) {
+        gameSection.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      }
+    };
+
+    gameRevealLink.addEventListener('click', (event) => {
+      event.preventDefault();
+      window.history.replaceState(null, '', '#egy-kero');
+      setGameSectionVisible(true);
+    });
+
+    if (photoTickerButton) {
+      photoTickerButton.addEventListener('click', () => {
+        window.history.replaceState(null, '', '#fotok');
+        if (photoSection.hidden) {
+          setPhotoSectionVisible(true);
+        } else {
+          photoSection.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    let videoCloseTimer;
+    let activeThemeWave;
+
+    systemColorScheme.addEventListener('change', (event) => {
+      const nextTheme = event.matches ? 'light' : 'dark';
+      if (activeThemeWave) {
+        activeThemeWave.remove();
+        activeThemeWave = null;
+      }
+      if (document.documentElement.dataset.theme === nextTheme) return;
+
+      if (prefersReducedMotion.matches) {
+        document.documentElement.dataset.theme = nextTheme;
+        return;
+      }
+
+      const nextPalette = nextTheme === 'light'
+        ? { background: '#fff', grid: 'rgba(0, 0, 0, .12)' }
+        : { background: '#171916', grid: 'rgba(240, 240, 233, .025)' };
+      const wave = document.createElement('div');
+      wave.className = 'theme-wave';
+      wave.style.setProperty('--wave-background', nextPalette.background);
+      wave.style.setProperty('--wave-grid', nextPalette.grid);
+      wave.addEventListener('animationend', () => {
+        document.documentElement.dataset.theme = nextTheme;
+        wave.remove();
+        if (activeThemeWave === wave) activeThemeWave = null;
+      }, { once: true });
+      activeThemeWave = wave;
+      document.body.append(wave);
+    });
+
+    const filterVideos = (category) => {
+      let visibleCount = 0;
+      videoItems.forEach((item) => {
+        const matches = category === 'all' || item.dataset.categories.split(' ').includes(category);
+        item.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+      videoEmptyState.hidden = visibleCount > 0;
+      categoryButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
+    };
+
+    filterVideos('all');
+
+    if (!prefersReducedMotion.matches) {
+      document.querySelectorAll('.video-row').forEach((card) => {
+        const thumbnail = card.querySelector('.video-thumb');
+        const image = thumbnail.querySelector('img');
+        let pointerPositionX = 0;
+        let pointerPositionY = 0;
+        let pendingFrame = 0;
+
+        card.addEventListener('pointermove', (event) => {
+          const bounds = card.getBoundingClientRect();
+          const relativeX = Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width - .5) * 2));
+          const relativeY = Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height - .5) * 2));
+          pointerPositionX = relativeX * 10;
+          pointerPositionY = relativeY * 8;
+          thumbnail.classList.add('is-tracking');
+          card.classList.add('is-pointer-tracking');
+
+          if (!pendingFrame) {
+            pendingFrame = window.requestAnimationFrame(() => {
+              image.style.transform = `translate3d(${pointerPositionX}px, ${pointerPositionY}px, 0) scale(1.06)`;
+              card.style.translate = `${pointerPositionX * .45}px ${pointerPositionY * .45}px`;
+              pendingFrame = 0;
+            });
+          }
+        });
+
+        const resetThumbnail = () => {
+          if (pendingFrame) window.cancelAnimationFrame(pendingFrame);
+          pendingFrame = 0;
+          thumbnail.classList.remove('is-tracking');
+          card.classList.remove('is-pointer-tracking');
+          image.style.removeProperty('transform');
+          card.style.removeProperty('translate');
+        };
+
+        card.addEventListener('pointerleave', resetThumbnail);
+        card.addEventListener('pointercancel', resetThumbnail);
+      });
+    }
+
+    const setVideoSectionVisible = (isVisible, { animate = true, scroll = true } = {}) => {
+      window.clearTimeout(videoCloseTimer);
+      videoRevealLinks.forEach((link) => link.setAttribute('aria-expanded', String(isVisible)));
+      try {
+        if (isVisible) {
+          localStorage.setItem(videoSectionStorageKey, 'true');
+        } else {
+          localStorage.removeItem(videoSectionStorageKey);
+        }
+      } catch {}
+
+      const shouldAnimate = animate && !prefersReducedMotion.matches;
+      const scrollBehavior = prefersReducedMotion.matches ? 'auto' : 'smooth';
+
+      if (isVisible) {
+        videoSection.hidden = false;
+        videoList.classList.remove('is-closing', 'is-open');
+
+        if (shouldAnimate) {
+          videoList.classList.add('is-animating');
+          void videoList.offsetWidth;
+          window.requestAnimationFrame(() => {
+            videoList.classList.add('is-open');
+            if (scroll) videoSection.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
+          });
+        } else {
+          videoList.classList.remove('is-animating');
+          if (scroll) window.requestAnimationFrame(() => videoSection.scrollIntoView({ behavior: scrollBehavior, block: 'start' }));
+        }
+        return;
+      }
+
+      if (!shouldAnimate) {
+        videoSection.hidden = true;
+        videoList.classList.remove('is-animating', 'is-open', 'is-closing');
+        if (scroll) window.scrollTo({ top: 0, behavior: scrollBehavior });
+        return;
+      }
+
+      videoList.classList.add('is-animating', 'is-closing');
+      videoList.classList.remove('is-open');
+      videoCloseTimer = window.setTimeout(() => {
+        videoSection.hidden = true;
+        videoList.classList.remove('is-animating', 'is-open', 'is-closing');
+        if (scroll) window.scrollTo({ top: 0, behavior: scrollBehavior });
+      }, 720);
+    };
+
+    try {
+      if (localStorage.getItem(videoSectionStorageKey) === 'true' || window.location.hash === '#videok') {
+        setVideoSectionVisible(true, { animate: false, scroll: false });
+      }
+    } catch {
+      if (window.location.hash === '#videok') setVideoSectionVisible(true, { animate: false, scroll: false });
+    }
+
+    videoRevealLinks.forEach((link) => link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const shouldShowVideos = videoSection.hidden || videoList.classList.contains('is-closing');
+      window.history.replaceState(null, '', shouldShowVideos ? '#videok' : `${window.location.pathname}${window.location.search}`);
+      setVideoSectionVisible(shouldShowVideos);
+    }));
+
+    categoryButtons.forEach((button) => button.addEventListener('click', () => {
+      filterVideos(button.dataset.filter);
+      if (videoSection.hidden || videoList.classList.contains('is-closing')) {
+        setVideoSectionVisible(true);
+      } else {
+        videoSection.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      }
+    }));
+
+    const gameCanvas = document.querySelector('#wheelie-game');
+    const gameContext = gameCanvas.getContext('2d');
+    const gameStartButton = document.querySelector('#game-start');
+    const gameStatus = document.querySelector('#game-status');
+    const gameDistanceLabel = document.querySelector('#game-distance');
+    const gameRecordLabel = document.querySelector('#game-record');
+    const gameSpeedLabel = document.querySelector('#game-speed');
+    const gameNicknameInput = document.querySelector('#game-nickname');
+    const gameLeaderboard = document.querySelector('#game-leaderboard');
+    const gameControls = { wheelie: false, brake: false };
+    const gameRecordKey = 'dodo-wheelie-record';
+    const gameLeaderboardKey = 'dodo-wheelie-leaderboard';
+    const gameNicknameKey = 'dodo-wheelie-nickname';
+    let gameRunning = false;
+    let gameDistance = 0;
+    let gameSpeed = 0;
+    let bikeAngle = 0;
+    let gameLastFrame = 0;
+    let sceneOffset = 0;
+    let overspeedTime = 0;
+    let crashRotation = 0;
+    let crashAnimating = false;
+    let gameCrashed = false;
+    let gameRecord = 0;
+    const wheelieMinSpeed = 18;
+    const wheelieRampSpeed = 10;
+    try {
+      gameRecord = Number(localStorage.getItem(gameRecordKey)) || 0;
+    } catch {}
+    gameRecordLabel.textContent = `${Math.floor(gameRecord)} m`;
+    let gameEntries = [];
+    try {
+      const storedEntries = JSON.parse(localStorage.getItem(gameLeaderboardKey) || '[]');
+      if (Array.isArray(storedEntries)) gameEntries = storedEntries;
+    } catch {}
+    try {
+      gameNicknameInput.value = localStorage.getItem(gameNicknameKey) || '';
+    } catch {}
+
+    const saveGameEntries = () => {
+      gameEntries.sort((a, b) => b.score - a.score);
+      gameEntries = gameEntries.slice(0, 10);
+      try { localStorage.setItem(gameLeaderboardKey, JSON.stringify(gameEntries)); } catch {}
+    };
+
+    const loadSharedLeaderboard = async () => {
+      try {
+        const response = await fetch('./leaderboard.php', {
+          headers: { 'Accept': 'application/json' },
+          cache: 'no-store'
+        });
+        if (!response.ok) throw new Error('Leaderboard unavailable');
+        const data = await response.json();
+        if (Array.isArray(data.entries)) {
+          gameEntries = data.entries;
+          saveGameEntries();
+          renderGameLeaderboard();
+        }
+      } catch {
+        renderGameLeaderboard();
+      }
+    };
+
+    const renderGameLeaderboard = () => {
+      gameEntries.sort((a, b) => b.score - a.score);
+      gameLeaderboard.replaceChildren();
+      if (!gameEntries.length) {
+        const emptyRow = document.createElement('li');
+        emptyRow.innerHTML = '<span class="leaderboard-rank">—</span><span>Még nincs eredmény</span><span class="leaderboard-score">0 m</span>';
+        gameLeaderboard.appendChild(emptyRow);
+        return;
+      }
+      gameEntries.slice(0, 10).forEach((entry, index) => {
+        const row = document.createElement('li');
+        const rank = document.createElement('span');
+        const nickname = document.createElement('span');
+        const score = document.createElement('span');
+        rank.className = 'leaderboard-rank';
+        score.className = 'leaderboard-score';
+        rank.textContent = String(index + 1).padStart(2, '0');
+        nickname.textContent = entry.nickname;
+        score.textContent = `${Math.floor(entry.score)} m`;
+        row.append(rank, nickname, score);
+        gameLeaderboard.appendChild(row);
+      });
+    };
+
+    const addGameEntry = async () => {
+      const nickname = gameNicknameInput.value.trim().slice(0, 24) || 'Vendég';
+      gameNicknameInput.value = nickname;
+      try { localStorage.setItem(gameNicknameKey, nickname); } catch {}
+      if (gameDistance < 1) return;
+      gameEntries.push({ nickname, score: Math.floor(gameDistance) });
+      saveGameEntries();
+      renderGameLeaderboard();
+      try {
+        const response = await fetch('./leaderboard.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ nickname, score: Math.floor(gameDistance) })
+        });
+        if (!response.ok) throw new Error('Leaderboard unavailable');
+        const data = await response.json();
+        if (Array.isArray(data.entries)) {
+          gameEntries = data.entries;
+          saveGameEntries();
+          renderGameLeaderboard();
+        }
+      } catch {
+        renderGameLeaderboard();
+      }
+    };
+    renderGameLeaderboard();
+    loadSharedLeaderboard();
+
+    const drawGame = () => {
+      const ctx = gameContext;
+      const width = gameCanvas.width;
+      const height = gameCanvas.height;
+      const roadTop = 320;
+      ctx.clearRect(0, 0, width, height);
+
+      const sky = ctx.createLinearGradient(0, 0, 0, roadTop);
+      sky.addColorStop(0, '#9eb6bd');
+      sky.addColorStop(1, '#e1e4dc');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, width, roadTop);
+
+      const drawMountainRange = (spacing, baseY, heightScale, color, speedScale) => {
+        const offset = (sceneOffset * speedScale) % spacing;
+        const firstX = -spacing - offset;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(firstX, roadTop);
+        for (let x = firstX; x < width + spacing; x += spacing) {
+          const heightVariation = .78 + .22 * Math.sin((x + spacing) * .017);
+          const peakY = baseY - heightScale * heightVariation;
+          ctx.lineTo(x + spacing * .2, baseY - heightScale * .25);
+          ctx.quadraticCurveTo(x + spacing * .34, peakY, x + spacing * .5, peakY);
+          ctx.quadraticCurveTo(x + spacing * .72, baseY - heightScale * .18, x + spacing, baseY);
+        }
+        ctx.lineTo(width + spacing, roadTop);
+        ctx.closePath();
+        ctx.fill();
+      };
+
+      drawMountainRange(310, 285, 92, '#a2b3aa', .12);
+      drawMountainRange(250, 315, 54, '#718779', .28);
+
+      ctx.fillStyle = '#989b97';
+      ctx.fillRect(0, roadTop, width, height - roadTop);
+      ctx.fillStyle = 'rgba(255,255,255,.14)';
+      ctx.fillRect(0, roadTop, width, 3);
+      ctx.strokeStyle = 'rgba(60,64,61,.28)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 9; i += 1) {
+        const crackX = ((i * 137 - sceneOffset * 1.7) % (width + 80) + width + 80) % (width + 80) - 40;
+        const crackY = 338 + (i % 3) * 22;
+        ctx.beginPath();
+        ctx.moveTo(crackX, crackY);
+        ctx.lineTo(crackX + 12, crackY + 3);
+        ctx.lineTo(crackX + 18, crackY - 2);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = '#e2dfc8';
+      ctx.lineWidth = 4;
+      ctx.setLineDash([30, 26]);
+      ctx.lineDashOffset = -sceneOffset * 1.8;
+      ctx.beginPath();
+      ctx.moveTo(0, 402);
+      ctx.lineTo(width, 402);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const rearX = 0;
+      const frontX = 158;
+      ctx.save();
+      ctx.translate(356, 365);
+      ctx.rotate(-(bikeAngle + crashRotation));
+      ctx.scale(1.45, 1.45);
+
+      const drawWheel = (x) => {
+        ctx.save();
+        ctx.translate(x, 0);
+        ctx.rotate(sceneOffset * .035);
+        ctx.strokeStyle = '#181a18';
+        ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.arc(0, 0, 27, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#d4d8d3';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, 0, 21, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#aeb7b5';
+        ctx.lineWidth = 1.5;
+        for (let spoke = 0; spoke < 10; spoke += 1) {
+          const angle = spoke * Math.PI / 5;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(angle) * 20, Math.sin(angle) * 20);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#68716e';
+        ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      };
+
+      ctx.strokeStyle = '#181a18';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(rearX, 0); ctx.lineTo(45, -43); ctx.lineTo(99, -39); ctx.lineTo(frontX, 0); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(45, -43); ctx.lineTo(67, -11); ctx.lineTo(99, -39); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(rearX, 0); ctx.lineTo(67, -11); ctx.lineTo(45, -43); ctx.stroke();
+      ctx.strokeStyle = '#057eb8';
+      ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.moveTo(3, -3); ctx.lineTo(45, -43); ctx.lineTo(99, -39); ctx.lineTo(frontX - 2, -2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(45, -43); ctx.lineTo(67, -11); ctx.lineTo(99, -39); ctx.stroke();
+
+      ctx.fillStyle = '#777e7a';
+      ctx.beginPath();
+      ctx.moveTo(48, -39); ctx.lineTo(89, -43); ctx.lineTo(100, -21); ctx.lineTo(55, -17); ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#d7ddd8';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.strokeStyle = '#c9c8b7';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([2, 3]);
+      ctx.beginPath();
+      ctx.moveTo(2, -12); ctx.lineTo(57, -38); ctx.lineTo(63, -32); ctx.lineTo(4, -5);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#d6d3bf';
+      ctx.beginPath(); ctx.arc(58, -35, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#707771';
+      ctx.beginPath(); ctx.arc(58, -35, 4, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#171a18';
+      ctx.beginPath(); ctx.moveTo(5, -63); ctx.lineTo(43, -66); ctx.lineTo(58, -57); ctx.lineTo(14, -52); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f3f4ee';
+      ctx.beginPath(); ctx.moveTo(9, -57); ctx.lineTo(43, -54); ctx.lineTo(38, -31); ctx.lineTo(12, -30); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#087db8';
+      ctx.beginPath(); ctx.moveTo(38, -55); ctx.lineTo(71, -70); ctx.lineTo(111, -63); ctx.lineTo(96, -44); ctx.lineTo(63, -42); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f4f4ed';
+      ctx.beginPath(); ctx.moveTo(47, -58); ctx.lineTo(71, -67); ctx.lineTo(79, -61); ctx.lineTo(59, -50); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f0d743';
+      ctx.beginPath(); ctx.moveTo(78, -64); ctx.lineTo(101, -62); ctx.lineTo(95, -55); ctx.lineTo(72, -56); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f4f4ed';
+      ctx.beginPath(); ctx.moveTo(109, -66); ctx.lineTo(183, -58); ctx.lineTo(175, -51); ctx.lineTo(112, -57); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f0d743';
+      ctx.beginPath(); ctx.moveTo(124, -63); ctx.lineTo(178, -57); ctx.lineTo(168, -55); ctx.lineTo(123, -59); ctx.closePath(); ctx.fill();
+
+      ctx.strokeStyle = '#c9c8b7';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([2, 3]);
+      ctx.beginPath();
+      ctx.moveTo(2, -12); ctx.lineTo(57, -38); ctx.lineTo(63, -32); ctx.lineTo(4, -5);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      drawWheel(rearX);
+      drawWheel(frontX);
+
+      ctx.strokeStyle = '#d6d7ce';
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(119, -38); ctx.lineTo(151, -5); ctx.moveTo(125, -43); ctx.lineTo(157, -6); ctx.stroke();
+      ctx.strokeStyle = '#202321';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(143, -46); ctx.lineTo(158, -49); ctx.lineTo(167, -44); ctx.stroke();
+      ctx.strokeStyle = '#e1d7bc';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(150, -48); ctx.lineTo(150, -66); ctx.stroke();
+      ctx.fillStyle = '#f0d743';
+      ctx.fillRect(143, -70, 18, 5);
+
+      ctx.fillStyle = '#f1d33d';
+      ctx.beginPath();
+      ctx.moveTo(49, -93); ctx.lineTo(78, -101); ctx.lineTo(92, -72); ctx.lineTo(70, -58); ctx.lineTo(43, -68); ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#e9c834';
+      ctx.beginPath(); ctx.moveTo(51, -92); ctx.lineTo(40, -79); ctx.lineTo(35, -66); ctx.lineTo(46, -63); ctx.lineTo(57, -79); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#146ca4';
+      ctx.beginPath(); ctx.moveTo(49, -68); ctx.lineTo(69, -65); ctx.lineTo(62, -37); ctx.lineTo(43, -25); ctx.lineTo(31, -30); ctx.lineTo(42, -50); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#2789c1';
+      ctx.beginPath(); ctx.moveTo(66, -64); ctx.lineTo(78, -59); ctx.lineTo(87, -35); ctx.lineTo(74, -28); ctx.lineTo(59, -48); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#141719';
+      ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.moveTo(43, -28); ctx.lineTo(29, -8); ctx.lineTo(10, -5); ctx.moveTo(76, -30); ctx.lineTo(67, -9); ctx.lineTo(54, -6); ctx.stroke();
+      ctx.strokeStyle = '#111415';
+      ctx.lineWidth = 9;
+      ctx.beginPath(); ctx.moveTo(53, -88); ctx.lineTo(83, -76); ctx.lineTo(116, -59); ctx.moveTo(77, -91); ctx.lineTo(99, -77); ctx.lineTo(116, -59); ctx.stroke();
+      ctx.strokeStyle = '#f1d33d';
+      ctx.lineWidth = 13;
+      ctx.beginPath(); ctx.moveTo(56, -87); ctx.lineTo(83, -76); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(77, -91); ctx.lineTo(99, -77); ctx.stroke();
+      ctx.fillStyle = '#141719';
+      ctx.beginPath(); ctx.arc(118, -59, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#101210';
+      ctx.beginPath(); ctx.ellipse(82, -112, 21, 19, -.22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#087db8';
+      ctx.beginPath(); ctx.moveTo(65, -119); ctx.quadraticCurveTo(79, -133, 96, -121); ctx.lineTo(101, -109); ctx.lineTo(83, -113); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#212b2b';
+      ctx.beginPath(); ctx.moveTo(84, -115); ctx.lineTo(108, -110); ctx.lineTo(103, -104); ctx.lineTo(82, -108); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#f1d33d';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(88, -114); ctx.lineTo(108, -109); ctx.stroke();
+      ctx.fillStyle = '#fff3a7';
+      ctx.fillRect(91, -121, 12, 4);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 8px Arial, sans-serif';
+      ctx.fillText('250', 65, -48);
+      ctx.restore();
+
+      if (!gameRunning && !crashAnimating) {
+        ctx.fillStyle = 'rgba(20, 23, 20, .58)';
+        ctx.fillRect(0, 0, width, height);
+        ctx.fillStyle = '#f0f0e9';
+        ctx.textAlign = 'center';
+        ctx.font = '700 31px Arial, sans-serif';
+        ctx.fillText(gameCrashed ? 'ELBORULTÁL!' : gameDistance ? 'VÉGE A KÖRNEK' : 'KÉSZEN ÁLLSZ?', width / 2, 112);
+        ctx.font = '16px Arial, sans-serif';
+        ctx.fillText(gameCrashed ? 'Túl nagy tempó! Tartsd kézben a motort.' : gameDistance ? 'Indítsd újra, és próbálj tovább egykerekezni!' : 'W: egykerék · D: előre · A: fék', width / 2, 145);
+      }
+    };
+
+    const endGame = (crashed = false) => {
+      gameRunning = false;
+      gameCrashed = crashed;
+      Object.keys(gameControls).forEach((control) => { gameControls[control] = false; });
+      document.querySelectorAll('[data-game-control]').forEach((button) => button.classList.remove('is-pressed'));
+      if (gameDistance > gameRecord) {
+        gameRecord = gameDistance;
+        gameRecordLabel.textContent = `${Math.floor(gameRecord)} m`;
+        try { localStorage.setItem(gameRecordKey, String(gameRecord)); } catch {}
+      }
+      addGameEntry();
+      gameStatus.textContent = crashed
+        ? `Túl nagy tempó! Borultál ${Math.floor(gameDistance)} méter után.`
+        : `Vége a körnek! ${Math.floor(gameDistance)} méter lett az eredményed.`;
+      gameStartButton.querySelector('.button-label').textContent = 'Újra';
+      if (!crashed) {
+        drawGame();
+        return;
+      }
+
+      crashAnimating = true;
+      const crashStartedAt = performance.now();
+      const animateCrash = (timestamp) => {
+        crashRotation = Math.min(1.15, (timestamp - crashStartedAt) / 650 * 1.15);
+        drawGame();
+        if (crashRotation < 1.15) {
+          window.requestAnimationFrame(animateCrash);
+        } else {
+          crashAnimating = false;
+          drawGame();
+        }
+      };
+      window.requestAnimationFrame(animateCrash);
+    };
+
+    const updateGame = (timestamp) => {
+      if (!gameRunning) return;
+      const delta = Math.min((timestamp - gameLastFrame) / 1000, .04);
+      gameLastFrame = timestamp;
+      const autoThrottle = gameSpeed < 42 ? 24 : 10;
+      gameSpeed = Math.max(0, Math.min(95, gameSpeed + (gameControls.brake ? -58 : autoThrottle) * delta));
+      const wheelieStrength = gameControls.wheelie
+        ? Math.max(0, Math.min(1, (gameSpeed - wheelieMinSpeed) / wheelieRampSpeed))
+        : 0;
+      const targetAngle = .02 + wheelieStrength * .50 + Math.max(0, gameSpeed - 65) * .015;
+      bikeAngle += ((targetAngle - bikeAngle) * 2.8 - (gameControls.brake ? .65 : 0)) * delta;
+      bikeAngle = Math.max(-.25, Math.min(1.35, bikeAngle));
+      sceneOffset = (sceneOffset + gameSpeed * delta * 1.8) % 600;
+      overspeedTime = gameSpeed > 80 ? overspeedTime + delta : Math.max(0, overspeedTime - delta * 1.5);
+
+      if (bikeAngle > .2 && bikeAngle < .9 && gameSpeed > 18) {
+        gameDistance += gameSpeed * delta / 3.6;
+      }
+      gameDistanceLabel.textContent = `${Math.floor(gameDistance)} m`;
+      gameSpeedLabel.textContent = `${Math.floor(gameSpeed)} km/h`;
+      drawGame();
+
+      if (bikeAngle > 1.08 || bikeAngle < -.18 || overspeedTime > 1.2) {
+        endGame(true);
+        return;
+      }
+      if (gameSpeed < 5 && gameDistance > 0) {
+        endGame();
+        return;
+      }
+      window.requestAnimationFrame(updateGame);
+    };
+
+    gameStartButton.addEventListener('click', () => {
+      gameDistance = 0;
+      gameSpeed = 0;
+      bikeAngle = 0;
+      sceneOffset = 0;
+      overspeedTime = 0;
+      crashRotation = 0;
+      crashAnimating = false;
+      gameCrashed = false;
+      gameRunning = true;
+      gameLastFrame = performance.now();
+      gameStatus.textContent = 'Indulás! Használd a jobb oldali KERÓ vagy W gombot.';
+      gameStartButton.querySelector('.button-label').textContent = 'Újraindítás';
+      window.requestAnimationFrame(updateGame);
+    });
+
+    document.querySelectorAll('[data-game-control]').forEach((button) => {
+      const control = button.dataset.gameControl;
+      const setPressed = (pressed) => {
+        gameControls[control] = pressed;
+        button.classList.toggle('is-pressed', pressed);
+      };
+      button.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        button.setPointerCapture(event.pointerId);
+        setPressed(true);
+      });
+      button.addEventListener('pointerup', () => setPressed(false));
+      button.addEventListener('pointercancel', () => setPressed(false));
+      button.addEventListener('lostpointercapture', () => setPressed(false));
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if (gameSection.hidden || !gameRunning) return;
+      const key = event.key.toLowerCase();
+      const control = key === 'w' || key === 'arrowright' ? 'wheelie' : key === 'a' || key === 'arrowleft' ? 'brake' : null;
+      if (control) {
+        event.preventDefault();
+        gameControls[control] = true;
+        document.querySelector(`[data-game-control="${control}"]`)?.classList.add('is-pressed');
+      }
+    });
+    window.addEventListener('keyup', (event) => {
+      const control = { w: 'wheelie', arrowright: 'wheelie', a: 'brake', arrowleft: 'brake' }[event.key.toLowerCase()];
+      if (control) {
+        gameControls[control] = false;
+        document.querySelector(`[data-game-control="${control}"]`)?.classList.remove('is-pressed');
+      }
+    });
+    window.addEventListener('blur', () => {
+      Object.keys(gameControls).forEach((control) => { gameControls[control] = false; });
+      document.querySelectorAll('[data-game-control]').forEach((button) => button.classList.remove('is-pressed'));
+    });
+    drawGame();
+  </script>
+</body>
+</html>
